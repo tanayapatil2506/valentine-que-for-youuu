@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<!-- Elegant font for "Ayush" -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive;
+}
+
+.container {
+  text-align: center;
+}
+
+#name {
+  font-size: 50px;
+  color: #ff69b4;
+  -webkit-text-stroke: 1.5px black;
+  margin-bottom: 15px;
+  font-family: 'Playfair Display', serif; /* elegant font */
+  font-weight: 700; /* bold */
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 20px;
+  color: #555;
+  margin-top: 10px;
+}
+
+img {
+  margin: 15px 0;
+  border-radius: 15px; /* subtle rounded corners */
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#yes {
+  background: #4CAF50;
+  color: white;
+}
+
+#no {
+  background: #e74c3c;
+  color: white;
+  margin-left: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <div id="name">Ayush</div>
+
+  <h2 id="text">Will you be my Valentine? 💖</h2>
+
+  <!-- FIRST IMAGE -->
+  <img id="teddy" src="teddy1.png" width="220">
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onclick="noClicked()">No</button>
+  </div>
+</div>
+
+<script>
+let noTexts = [
+  "Are you sure?",
+  "Really sure?",
+  "Think again!",
+  "Last chance!",
+  "Have a heart 💔",
+  "You're breaking my heart 😢"
+];
+
+let noIndex = 0;
+let yesSize = 18;
+
+function noClicked() {
+  // Change NO button text
+  if (noIndex < noTexts.length) {
+    document.getElementById("no").innerText = noTexts[noIndex];
+    noIndex++;
+  }
+
+  // Change image to teddy3 on NO
+  document.getElementById("teddy").src = "teddy3.png";
+
+  // Increase YES button size
+  yesSize += 6;
+  document.getElementById("yes").style.fontSize = yesSize + "px";
+}
+
+function yesClicked() {
+  document.getElementById("box").innerHTML = `
+    <div id="name">Ayush</div>
+    <img src="teddy2.png" width="240">
+    <h2>YAYYYY ❤️🥹</h2>
+    <p>You just made my heart very very happy 💕</p>
+  `;
+}
+</script>
+
+</body>
+</html>
